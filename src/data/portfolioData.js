@@ -7,7 +7,7 @@ export const personalInfo = {
     "Computer Science student specializing in Cloud Computing, with a passion for building intelligent, scalable and cloud-native systems. Experienced in developing AI-assisted applications, serverless architectures and automated deployment platforms.",
   location: "Bengaluru, India",
   educationStatus: "Computer Science | Class of 2027",
-  email: "gayatrim.btech23@rvu.edu.in",
+  email: "gayatrimishra2424@gmail.com",
   resumePath: "/resume.pdf",
   resumeDownloadName: "Gayatri_Mishra_Resume.pdf",
   portfolioUrl: "https://portfolio-react-tailwind-gules.vercel.app/",
