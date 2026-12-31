@@ -1,94 +1,85 @@
-# ✨ Gayatri Mishra — Portfolio
+# Gayatri Mishra — AI/ML & Cloud Engineer Portfolio
 
-A modern, responsive personal portfolio built with **React**, **Vite**, and **Tailwind CSS v4**. Designed with a clean, startup-style aesthetic featuring a sapphire blue + silver theme with full dark mode support.
+Personal engineering portfolio of **Gayatri Mishra**, a Computer Science student specializing in Cloud Computing at RV University, showcasing projects across AI/ML, AWS serverless architectures, DevOps platforms, and cloud security.
 
-🔗 **Live:** [gayatrimishra.vercel.app](https://gayatrimishra.vercel.app) &nbsp;|&nbsp; **GitHub:** [github.com/gayatrimishraa](https://github.com/gayatrimishraa)
-
----
-
-## 🖼️ Sections
-
-| Section | Description |
-|---------|-------------|
-| **Home** | Animated hero section with intro and call-to-action |
-| **About** | Background, education, and technical expertise |
-| **Skills** | Tech stack and tools with visual categorization |
-| **Projects** | Featured work — Sanjeevni, NEXEL, RTaaS |
-| **Contact** | EmailJS-powered contact form with toast notifications |
+**Live Website:** [portfolio-react-tailwind-gules.vercel.app](https://portfolio-react-tailwind-gules.vercel.app/)  
+**GitHub:** [github.com/gayatrimishraa](https://github.com/gayatrimishraa)  
+**LinkedIn:** [linkedin.com/in/gayatri-mishraa](https://www.linkedin.com/in/gayatri-mishraa/)
 
 ---
 
-## 🚀 Featured Projects
+## Features
 
-- **Sanjeevni** — Personal healthcare management app (React, Node.js, MongoDB)
-- **NEXEL** — Intelligent cloud deployment platform with AI diagnostics (React, TypeScript, AWS ECS, PostgreSQL)
-- **RTaaS** — Red Team as a Service — cloud-native cybersecurity testing platform (Python, Flask, AWS, Docker)
+- **Minimal dark-first editorial design** built around a deep charcoal canvas (`#0A0A0B`), restrained electric blue accent (`#60A5FA`), subtle hairline borders, and strong typographic hierarchy (`Space Grotesk`, `Inter`, `JetBrains Mono`).
+- **Custom SVG architecture diagrams** created for the hero and each featured project instead of stock photography or generic placeholders.
+- **Featured project case studies** with dedicated detail routes (`/projects/:slug`) presenting overview, problem, solution, architecture breakdown, features, contributions, and technology stack.
+- **Centralized portfolio data** inside `src/data/portfolioData.js` for straightforward updates.
+- **Accessible & responsive layout** with sticky navigation, active section highlighting, keyboard-friendly mobile drawer, skip link, focus rings, and `prefers-reduced-motion` support.
+- **Resume integration** with both View and Download actions connected to `public/resume.pdf`.
+- **Validated EmailJS contact form** with real loading, success, and error states plus one-click email copy.
 
 ---
 
-## 🛠️ Tech Stack
+## Featured Projects
 
-- **Frontend:** React 18, Vite 5, Tailwind CSS v4
+1. **Carbon-Aware Serverless Scheduler** *(Solo, 2026)* — Multi-region AWS Lambda scheduling system with Ridge regression forecasting (NumPy), FastAPI REST API, EventBridge triggers, DynamoDB, AWS SAM IaC, GitHub Actions, and CloudWatch monitoring. ([Source](https://github.com/gayatrimishraa/carbon-scheduler))
+2. **NEXEL — Cloud Deployment Platform** *(Team of 4, 2026)* — Distributed Git-to-cloud deployment platform with Docker, AWS ECS Fargate, Apache Kafka, Socket.IO real-time build logs, AWS S3, Node.js reverse proxy, and DeepSeek-based LLM log analyzer. ([Source](https://github.com/gayatrimishraa/nexel))
+3. **RTaaS — Red Team as a Service** *(Team of 4, 2026)* — Cloud-native security testing platform inside an isolated AWS VPC with IAM policies, Dockerized modules, Flask backend, React dashboard, WebSocket telemetry, and serverless Lambda/S3 CVSS PDF reporting. ([Source](https://github.com/gayatrimishraa/Rtaas))
+
+---
+
+## Tech Stack
+
+- **Framework:** React 18, Vite 5
+- **Styling:** Tailwind CSS v4
 - **Routing:** React Router v7
 - **Icons:** Lucide React
-- **Email:** EmailJS
-- **UI Utilities:** clsx, tailwind-merge, class-variance-authority
+- **Contact Form:** EmailJS (`@emailjs/browser`)
+- **Notifications:** Radix UI Toast (`@radix-ui/react-toast`)
+- **Utilities:** `clsx`, `tailwind-merge`, `class-variance-authority`
 - **Deployment:** Vercel
 
 ---
 
-## 📦 Getting Started
+## Project Structure
 
-```bash
-# Clone the repo
-git clone https://github.com/gayatrimishraa/portfolio-react-tailwind.git
-cd portfolio-react-tailwind
-
-# Install dependencies
-npm install
-
-# Start dev server
-npm run dev
-
-# Build for production
-npm run build
-```
-
----
-
-## 🔐 Environment Variables
-
-Create a `.env` file in the root with your EmailJS credentials:
-
-```env
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
-
-> These must also be set in your **Vercel project settings** under Environment Variables.
-
----
-
-## 📁 Project Structure
-
-```
+```text
+public/
+├── favicon.svg              # GM. monogram favicon
+└── resume.pdf               # Resume PDF served at /resume.pdf
 src/
 ├── components/
-│   ├── AboutSection.jsx
-│   ├── ContactSection.jsx
+│   ├── illustrations/
+│   │   ├── CarbonSchedulerVisual.jsx
+│   │   ├── NexelVisual.jsx
+│   │   └── RtaasVisual.jsx
+│   ├── ui/
+│   │   ├── toast.jsx
+│   │   ├── toaster.jsx
+│   │   └── use-toast.jsx
+│   ├── About.jsx
+│   ├── Achievements.jsx
+│   ├── Certifications.jsx
+│   ├── Contact.jsx
+│   ├── Education.jsx
 │   ├── Footer.jsx
-│   ├── HomeSection.jsx
-│   ├── ProjectSection.jsx
-│   ├── SkillsSection.jsx
-│   ├── StarBackground.jsx
-│   ├── ThemeToggle.jsx
-│   └── ui/
+│   ├── Hero.jsx
+│   ├── HeroVisual.jsx
+│   ├── Navbar.jsx
+│   ├── ProjectCard.jsx
+│   ├── ProjectShowcase.jsx
+│   ├── SectionHeader.jsx
+│   └── Skills.jsx
+├── data/
+│   └── portfolioData.js     # Centralized content source
+├── hooks/
+│   └── useReveal.js         # IntersectionObserver reveal hook
+├── lib/
+│   └── utils.js
 ├── pages/
 │   ├── Home.jsx
-│   ├── Navbar.jsx
-│   └── NotFound.jsx
-├── lib/
+│   ├── NotFound.jsx
+│   └── ProjectDetail.jsx
 ├── App.jsx
 ├── index.css
 └── main.jsx
@@ -96,10 +87,76 @@ src/
 
 ---
 
-## 📄 License
+## Local Development
 
-This project is open source and available for personal use.
+```bash
+# Clone the repository
+git clone https://github.com/gayatrimishraa/portfolio-react-tailwind.git
+cd portfolio-react-tailwind
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+
+# Run lint checks
+npm run lint
+
+# Create a production build
+npm run build
+
+# Preview the production build locally
+npm run preview
+```
 
 ---
 
-Built with ❤️ by [Gayatri Mishra](https://github.com/gayatrimishraa)
+## Environment Variables & EmailJS Setup
+
+Create a `.env` file in the project root (ignored by Git) and configure your EmailJS credentials:
+
+```env
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+> For backward compatibility with existing deployments, the contact form also falls back to `VITE_SERVICE_ID`, `VITE_TEMPLATE_ID`, and `VITE_PUBLIC_KEY`.
+
+Ensure your EmailJS template expects the following form field names:
+- `name` — sender's name
+- `email` — sender's email address
+- `message` — message body
+
+If environment variables are missing, the form displays a clear error state and directs visitors to email directly instead of showing a fake success message.
+
+---
+
+## Resume PDF Placement
+
+The **View Resume** and **Download Resume** buttons in the hero link to `/resume.pdf`.
+
+To update your resume:
+1. Replace `public/resume.pdf` with your latest PDF file.
+2. Keep the filename exactly `resume.pdf` (or update `resumePath` in `src/data/portfolioData.js`).
+3. Rebuild and deploy.
+
+---
+
+## Deployment on Vercel
+
+1. Push the branch to GitHub.
+2. Import or connect the repository in [Vercel](https://vercel.com/).
+3. Configure the build settings:
+   - **Framework Preset:** Vite
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+4. Add your EmailJS environment variables under **Project Settings → Environment Variables**.
+5. For React Router client-side routes (such as `/projects/:slug`), ensure SPA fallback rewrites are configured. This repository includes `vercel.json` with a catch-all rewrite to `/index.html`.
+
+---
+
+## License
+
+This repository is maintained as a personal portfolio project by Gayatri Mishra.
