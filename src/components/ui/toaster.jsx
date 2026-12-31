@@ -1,22 +1,20 @@
-"use client"
-
 import {
   Toast,
   ToastClose,
   ToastDescription,
+  ToastProvider as RadixToastProvider,
   ToastTitle,
   ToastViewport,
-} from "@/components/ui/toast"
-import { useToast } from "@/components/ui/use-toast.jsx"
-import { ToastProvider as RadixToastProvider } from "@radix-ui/react-toast"
+} from "@/components/ui/toast";
+import { useToast } from "@/components/ui/use-toast.jsx";
 
 export function Toaster() {
-  const { toasts } = useToast()
+  const { toasts } = useToast();
 
   return (
-    <RadixToastProvider>
-      {toasts.map(({ id, title, description }) => (
-        <Toast key={id}>
+    <RadixToastProvider swipeDirection="right">
+      {toasts.map(({ id, title, description, variant }) => (
+        <Toast key={id} variant={variant}>
           <div className="grid gap-1">
             {title && <ToastTitle>{title}</ToastTitle>}
             {description && <ToastDescription>{description}</ToastDescription>}
@@ -26,5 +24,5 @@ export function Toaster() {
       ))}
       <ToastViewport />
     </RadixToastProvider>
-  )
+  );
 }

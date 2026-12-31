@@ -1,21 +1,23 @@
-import {BrowserRouter, Route, Routes} from "react-router-dom"; 
-import {Home} from "./pages/Home";
-import {NotFound} from "./pages/NotFound";
-import {Toaster} from '@/components/ui/toaster'; 
-import {ToastProvider} from '@/components/ui/use-toast'; 
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Home } from "@/pages/Home";
+import { ProjectDetail } from "@/pages/ProjectDetail";
+import { NotFound } from "@/pages/NotFound";
+import { Toaster } from "@/components/ui/toaster";
+import { ToastProvider } from "@/components/ui/use-toast";
 
 function App() {
   return (
     <ToastProvider>
-      <Toaster />
       <BrowserRouter>
         <Routes>
-          <Route index element = {<Home />}/>
-          <Route path = "*" element = {<NotFound />}/>
+          <Route index element={<Home />} />
+          <Route path="/projects/:slug" element={<ProjectDetail />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
+        <Toaster />
       </BrowserRouter>
     </ToastProvider>
-  )
+  );
 }
 
-export default App
+export default App;
